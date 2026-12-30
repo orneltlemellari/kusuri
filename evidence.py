@@ -73,16 +73,19 @@ def extract(name, encoded):
 
 def tokens(text):
     return set(re.findall(r"[\w-]{3,}", text.lower())) - set(
-        "what which about the could explain would and that this from was how why did difference".split()
+        "what which about the could explain would and that this from was how why did difference then more any".split()
     )
 
 
 def retrieve(docs, question, previous=""):
     hits = []
+    query = tokens(question)
+    if not query and previous:
+        query = tokens(previous)
     for name, lines in docs.items():
         for ref, text in lines:
             words = tokens(text)
-            score = 4 * len(words & tokens(question)) + len(words & tokens(previous))
+            score = len(words & query)
             if score:
                 hits.append((score, {"source": name, "location": ref, "excerpt": text}))
     return [item for _, item in sorted(hits, key=lambda pair: -pair[0])[:3]]

@@ -17,6 +17,17 @@ class Evidence(unittest.TestCase):
             self.assertEqual(hits[0]["location"], ref)
             self.assertIn("R-448", hits[0]["excerpt"])
 
+    def test_change_of_subject(self):
+        docs = dict([self.load("advice.xlsx")])
+        hits = evidence.retrieve(
+            docs, "And what about the fee?", "Was the H-912 hold deducted?"
+        )
+        self.assertEqual([hit["location"] for hit in hits], ["Payout · row 3"])
+        self.assertFalse(evidence.retrieve(docs, "Any shipping?", "hold"))
+        self.assertIn(
+            "H-912", evidence.retrieve(docs, "What about that?", "hold")[0]["excerpt"]
+        )
+
     def test_unsupported(self):
         for name in ["bad.pdf", "a.xlsx", "a.exe", "../x.pdf"]:
             with self.assertRaises(ValueError):
