@@ -1,0 +1,44 @@
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_PASSWORD: ${KUSURI_PASSWORD:?Set a random hexadecimal password in .env}
+    volumes:
+      - cases:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 4s
+      timeout: 3s
+      retries: 15
+  ollama:
+    image: ollama/ollama
+    environment:
+      OLLAMA_NO_CLOUD: "1"
+    volumes:
+      - models:/root/.ollama
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 4s
+      timeout: 3s
+      retries: 15
+  pull:
+    image: ollama/ollama
+    environment:
+      OLLAMA_HOST: http://ollama:11434
+    command: ["pull","qwen3:0.6b"]
+    depends_on:
+      ollama:
+        condition: service_healthy
+  desk:
+    build: .
+    ports: ["127.0.0.1:8765:8765"]
+    environment:
+      DATABASE_URL: postgresql://postgres:${KUSURI_PASSWORD}@db:5432/postgres
+    depends_on:
+      db:
+        condition: service_healthy
+      pull:
+        condition: service_completed_successfully
+volumes:
+  cases:
+  models:

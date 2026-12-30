@@ -1,0 +1,66 @@
+.chart {
+  padding-top: 24px;
+  margin-top: 20px;
+  border-top: 1px solid #dce3df;
+}
+.chart button {
+  display: block;
+  text-align: left;
+  width: 100%;
+  border: none;
+  padding: 9px 3px;
+  font-size: 12px;
+}
+.chart button small {
+  float: right;
+  font-size: 12px;
+}
+.chart button[aria-pressed="true"] {
+  color: #04754e;
+}
+progress {
+  display: block;
+  width: 100%;
+  height: 6px;
+  margin-top: 7px;
+  accent-color: #318570;
+}
+.checks,
+blockquote {
+  background: #e0efe9;
+  border-radius: 12px;
+  padding: 14px 18px;
+  margin: 0 0 16px;
+  font-size: 13px;
+  line-height: 1.7;
+  color: #215048;
+}
+blockquote {
+  margin-top: 12px;
+  border-left: 4px solid #418972;
+  overflow-wrap: anywhere;
+}
+blockquote small {
+  display: block;
+  font-weight: bold;
+  margin-top: 7px;
+}
+#memory {
+  overflow-wrap: anywhere;
+}
+#history {
+  max-height: 300px;
+  overflow: auto;
+}
+#history details {
+  padding: 9px 0;
+}
+#clear {
+  border: none;
+  color: #954423;
+}
+@media (max-width: 780px) {
+  .chart {
+    display: none;
+  }
+}

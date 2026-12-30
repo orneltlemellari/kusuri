@@ -1,0 +1,9 @@
+__pycache__/
+.venv/
+.env*
+*.log
+*.sqlite*
+*.jsonl
+.ruff_cache/
+*.csv
+!examples/*.csv

@@ -1,0 +1,420 @@
+[
+  {
+    "expected": "refund",
+    "observed": {
+      "model": "qwen3:0.6b",
+      "trace": [
+        {
+          "tool": "refund",
+          "source": "Ollama",
+          "detail": "Records checked: 1. No single record covers the gap.",
+          "refs": [
+            "R-448"
+          ]
+        },
+        {
+          "tool": "combine",
+          "source": "Ollama",
+          "detail": "2 exact combinations across all included records.",
+          "refs": [
+            "H-912",
+            "F-217",
+            "R-448"
+          ]
+        },
+        {
+          "tool": "fee",
+          "source": "Ollama",
+          "detail": "Records checked: 1. No single record covers the gap.",
+          "refs": [
+            "F-217"
+          ]
+        },
+        {
+          "tool": "hold",
+          "source": "Ollama",
+          "detail": "Records checked: 1. One record can cover the gap.",
+          "refs": [
+            "H-912"
+          ]
+        }
+      ],
+      "state": "Ambiguous",
+      "summary": "1 of 2 paths involve refund. Multiple explanations fit. Obtain independent evidence before selecting one.",
+      "next": "Check the refund journal.",
+      "question": "Check the refund first."
+    }
+  },
+  {
+    "expected": "hold",
+    "observed": {
+      "model": "qwen3:0.6b",
+      "trace": [
+        {
+          "tool": "hold",
+          "source": "Ollama",
+          "detail": "Records checked: 1. One record can cover the gap.",
+          "refs": [
+            "H-912"
+          ]
+        },
+        {
+          "tool": "combine",
+          "source": "Ollama",
+          "detail": "2 exact combinations across all included records.",
+          "refs": [
+            "H-912",
+            "F-217",
+            "R-448"
+          ]
+        },
+        {
+          "tool": "fee",
+          "source": "Ollama",
+          "detail": "Records checked: 1. No single record covers the gap.",
+          "refs": [
+            "F-217"
+          ]
+        },
+        {
+          "tool": "refund",
+          "source": "Ollama",
+          "detail": "Records checked: 1. No single record covers the gap.",
+          "refs": [
+            "R-448"
+          ]
+        }
+      ],
+      "state": "Ambiguous",
+      "summary": "1 of 2 paths involve hold. Multiple explanations fit. Obtain independent evidence before selecting one.",
+      "next": "Request the reserve notice.",
+      "question": "Is a reserve responsible?"
+    }
+  },
+  {
+    "expected": "fee",
+    "observed": {
+      "model": "qwen3:0.6b",
+      "trace": [
+        {
+          "tool": "fee",
+          "source": "Ollama",
+          "detail": "Records checked: 1. No single record covers the gap.",
+          "refs": [
+            "F-217"
+          ]
+        },
+        {
+          "tool": "refund",
+          "source": "Ollama",
+          "detail": "Records checked: 1. No single record covers the gap.",
+          "refs": [
+            "R-448"
+          ]
+        },
+        {
+          "tool": "hold",
+          "source": "Ollama",
+          "detail": "Records checked: 1. One record can cover the gap.",
+          "refs": [
+            "H-912"
+          ]
+        },
+        {
+          "tool": "combine",
+          "source": "Required check",
+          "detail": "2 exact combinations across all included records.",
+          "refs": [
+            "H-912",
+            "F-217",
+            "R-448"
+          ]
+        }
+      ],
+      "state": "Ambiguous",
+      "summary": "1 of 2 paths involve fee. Multiple explanations fit. Obtain independent evidence before selecting one.",
+      "next": "Request the processor fee statement.",
+      "question": "Could this be a processing fee?"
+    }
+  },
+  {
+    "expected": "delay",
+    "observed": {
+      "model": "qwen3:0.6b",
+      "trace": [
+        {
+          "tool": "delay",
+          "source": "Ollama",
+          "detail": "Records checked: 1. No single record covers the gap.",
+          "refs": [
+            "T-427"
+          ]
+        },
+        {
+          "tool": "combine",
+          "source": "Ollama",
+          "detail": "2 exact combinations across all included records.",
+          "refs": [
+            "H-912",
+            "F-217",
+            "R-448"
+          ]
+        },
+        {
+          "tool": "finish",
+          "source": "Ollama",
+          "detail": "Evidence review complete.",
+          "refs": []
+        }
+      ],
+      "state": "Ambiguous",
+      "summary": "0 of 2 paths involve delay. Multiple explanations fit. Obtain independent evidence before selecting one.",
+      "next": "Confirm batch references.",
+      "question": "Did part arrive in the next payout?"
+    }
+  },
+  {
+    "expected": "refund",
+    "observed": {
+      "model": "qwen3:0.6b",
+      "trace": [
+        {
+          "tool": "refund",
+          "source": "Ollama",
+          "detail": "Records checked: 1. No single record covers the gap.",
+          "refs": [
+            "R-448"
+          ]
+        },
+        {
+          "tool": "combine",
+          "source": "Ollama",
+          "detail": "2 exact combinations across all included records.",
+          "refs": [
+            "H-912",
+            "F-217",
+            "R-448"
+          ]
+        },
+        {
+          "tool": "finish",
+          "source": "Ollama",
+          "detail": "Evidence review complete.",
+          "refs": []
+        }
+      ],
+      "state": "Ambiguous",
+      "summary": "1 of 2 paths involve refund. Multiple explanations fit. Obtain independent evidence before selecting one.",
+      "next": "Check the refund journal.",
+      "question": "Could a refund explain the difference?"
+    }
+  },
+  {
+    "expected": "hold",
+    "observed": {
+      "model": "qwen3:0.6b",
+      "trace": [
+        {
+          "tool": "hold",
+          "source": "Ollama",
+          "detail": "Records checked: 1. One record can cover the gap.",
+          "refs": [
+            "H-912"
+          ]
+        },
+        {
+          "tool": "combine",
+          "source": "Ollama",
+          "detail": "2 exact combinations across all included records.",
+          "refs": [
+            "H-912",
+            "F-217",
+            "R-448"
+          ]
+        },
+        {
+          "tool": "finish",
+          "source": "Ollama",
+          "detail": "Evidence review complete.",
+          "refs": []
+        }
+      ],
+      "state": "Ambiguous",
+      "summary": "1 of 2 paths involve hold. Multiple explanations fit. Obtain independent evidence before selecting one.",
+      "next": "Request the reserve notice.",
+      "question": "Check the hold before other causes."
+    }
+  },
+  {
+    "expected": "fee",
+    "observed": {
+      "model": "qwen3:0.6b",
+      "trace": [
+        {
+          "tool": "fee",
+          "source": "Ollama",
+          "detail": "Records checked: 1. No single record covers the gap.",
+          "refs": [
+            "F-217"
+          ]
+        },
+        {
+          "tool": "refund",
+          "source": "Ollama",
+          "detail": "Records checked: 1. No single record covers the gap.",
+          "refs": [
+            "R-448"
+          ]
+        },
+        {
+          "tool": "hold",
+          "source": "Ollama",
+          "detail": "Records checked: 1. One record can cover the gap.",
+          "refs": [
+            "H-912"
+          ]
+        },
+        {
+          "tool": "combine",
+          "source": "Required check",
+          "detail": "2 exact combinations across all included records.",
+          "refs": [
+            "H-912",
+            "F-217",
+            "R-448"
+          ]
+        }
+      ],
+      "state": "Ambiguous",
+      "summary": "1 of 2 paths involve fee. Multiple explanations fit. Obtain independent evidence before selecting one.",
+      "next": "Request the processor fee statement.",
+      "question": "How much did the processor charge us?"
+    }
+  },
+  {
+    "expected": "delay",
+    "observed": {
+      "model": "qwen3:0.6b",
+      "trace": [
+        {
+          "tool": "delay",
+          "source": "Ollama",
+          "detail": "Records checked: 1. No single record covers the gap.",
+          "refs": [
+            "T-427"
+          ]
+        },
+        {
+          "tool": "combine",
+          "source": "Ollama",
+          "detail": "2 exact combinations across all included records.",
+          "refs": [
+            "H-912",
+            "F-217",
+            "R-448"
+          ]
+        },
+        {
+          "tool": "finish",
+          "source": "Ollama",
+          "detail": "Evidence review complete.",
+          "refs": []
+        }
+      ],
+      "state": "Ambiguous",
+      "summary": "0 of 2 paths involve delay. Multiple explanations fit. Obtain independent evidence before selecting one.",
+      "next": "Confirm batch references.",
+      "question": "Was some money posted a day late?"
+    }
+  },
+  {
+    "expected": "hold",
+    "observed": {
+      "model": "qwen3:0.6b",
+      "trace": [
+        {
+          "tool": "fee",
+          "source": "Ollama",
+          "detail": "Records checked: 1. No single record covers the gap.",
+          "refs": [
+            "F-217"
+          ]
+        },
+        {
+          "tool": "refund",
+          "source": "Ollama",
+          "detail": "Records checked: 1. No single record covers the gap.",
+          "refs": [
+            "R-448"
+          ]
+        },
+        {
+          "tool": "hold",
+          "source": "Ollama",
+          "detail": "Records checked: 1. One record can cover the gap.",
+          "refs": [
+            "H-912"
+          ]
+        },
+        {
+          "tool": "combine",
+          "source": "Required check",
+          "detail": "2 exact combinations across all included records.",
+          "refs": [
+            "H-912",
+            "F-217",
+            "R-448"
+          ]
+        }
+      ],
+      "state": "Ambiguous",
+      "summary": "1 of 2 paths involve fee. Multiple explanations fit. Obtain independent evidence before selecting one.",
+      "next": "Request the processor fee statement.",
+      "question": "Are any funds frozen by the bank?"
+    }
+  },
+  {
+    "expected": "refund",
+    "observed": {
+      "model": "qwen3:0.6b",
+      "trace": [
+        {
+          "tool": "refund",
+          "source": "Ollama",
+          "detail": "Records checked: 1. No single record covers the gap.",
+          "refs": [
+            "R-448"
+          ]
+        },
+        {
+          "tool": "combine",
+          "source": "Ollama",
+          "detail": "2 exact combinations across all included records.",
+          "refs": [
+            "H-912",
+            "F-217",
+            "R-448"
+          ]
+        },
+        {
+          "tool": "hold",
+          "source": "Ollama",
+          "detail": "Records checked: 1. One record can cover the gap.",
+          "refs": [
+            "H-912"
+          ]
+        },
+        {
+          "tool": "finish",
+          "source": "Ollama",
+          "detail": "Evidence review complete.",
+          "refs": []
+        }
+      ],
+      "state": "Ambiguous",
+      "summary": "1 of 2 paths involve refund. Multiple explanations fit. Obtain independent evidence before selecting one.",
+      "next": "Check the refund journal.",
+      "question": "A customer sent their purchase back. Could that matter?"
+    }
+  }
+]

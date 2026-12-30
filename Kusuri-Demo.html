@@ -1,0 +1,761 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>Kusuri · Offline replay</title
+  ><style>* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  color: #182f30;
+  background: #f4f5f1;
+  font: 15px/1.45 system-ui;
+  font-variant-numeric: tabular-nums;
+}
+header,
+nav,
+.logo,
+.split,
+.entry {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+header {
+  background: #132f30;
+  color: white;
+  padding: 17px 5vw;
+  flex-wrap: wrap;
+}
+.logo {
+  font-weight: 720;
+  font-size: 23px;
+  letter-spacing: -1px;
+}
+header small {
+  border-left: 1px solid #ffffff40;
+  padding-left: 16px;
+  color: #c5d4d0;
+}
+.push {
+  flex: 1;
+}
+main {
+  width: min(90%, 1390px);
+  margin: auto;
+}
+nav {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+main > nav {
+  margin: 32px 0 24px;
+}
+h1,
+h2,
+h3 {
+  margin: 0;
+  letter-spacing: -0.045em;
+}
+h1 {
+  font-size: clamp(30px, 3vw, 42px);
+  line-height: 1.2;
+}
+h2 {
+  font-size: 45px;
+  margin: 0 0 15px;
+  overflow-wrap: anywhere;
+}
+h3 {
+  font-size: 18px;
+  letter-spacing: -0.02em;
+}
+button,
+textarea {
+  font: inherit;
+  color: inherit;
+  border: 1px solid #d2dad6;
+  border-radius: 10px;
+  padding: 10px 14px;
+  background: white;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  max-width: 100%;
+}
+button:hover:not(:disabled) {
+  border-color: #347665;
+  box-shadow: 0 2px 8px #143a3120;
+}
+button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+header button {
+  background: #214243;
+  border-color: #426061;
+}
+#import {
+  background: #c4f5c4;
+  color: #153230;
+}
+.grid {
+  display: grid;
+  grid-template-columns: minmax(202px, 0.73fr) minmax(350px, 1.5fr) minmax(
+      280px,
+      1fr
+    );
+  align-items: start;
+  gap: 20px;
+}
+section,
+aside {
+  min-width: 0;
+  background: white;
+  padding: 22px;
+  border-radius: 18px;
+  border: 1px solid #dde2da;
+  margin-bottom: 18px;
+}
+aside {
+  padding: 18px 10px;
+}
+aside h3 {
+  padding: 0 10px 15px;
+}
+small,
+p,
+.note,
+footer {
+  color: #596e6c;
+  font-size: 13px;
+}
+#origin,
+footer {
+  font: 600 11px monospace;
+  letter-spacing: 1.5px;
+}
+#list button {
+  display: grid;
+  width: 100%;
+  text-align: left;
+  gap: 6px;
+  border-color: transparent;
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+#list button[aria-pressed="true"] {
+  background: #e3f4e7;
+  border-color: #98c8ab;
+}
+#list small {
+  font-weight: 450;
+}
+#list button + button {
+  margin-top: 5px;
+}
+.note {
+  border-top: 1px solid #dde2da;
+  margin: 15px 10px;
+  padding-top: 15px;
+  line-height: 1.8;
+}
+a {
+  color: #166451;
+}
+.summary {
+  background: #183c3b;
+  color: white;
+  border: 0;
+}
+.summary nav {
+  margin-bottom: 24px;
+}
+.summary small,
+.split {
+  color: #c7dbd5;
+}
+#badge {
+  background: #fce3ab;
+  color: #643906;
+  font-weight: 650;
+  font-size: 13px;
+  padding: 5px 12px;
+  border-radius: 30px;
+}
+#badge.ok {
+  background: #b4eac6;
+  color: #143b2b;
+}
+.split {
+  gap: 28px;
+  border-top: 1px solid #ffffff33;
+  padding-top: 14px;
+  flex-wrap: wrap;
+  font-size: 13px;
+}
+.split b {
+  display: block;
+  font-size: 18px;
+  color: white;
+}
+.path {
+  padding: 14px 15px;
+  border-radius: 10px;
+  margin-top: 12px;
+  background: #eff3f7;
+  border-left: 4px solid #809eba;
+  overflow-wrap: anywhere;
+}
+.path:nth-child(even) {
+  background: #f5f1fb;
+  border-color: #ad95c8;
+}
+.path b,
+.path small {
+  display: block;
+}
+.path small {
+  margin-top: 4px;
+}
+p {
+  margin: 10px 0 4px;
+}
+.entry {
+  padding: 11px 0;
+  border-bottom: 1px solid #e6eae4;
+  font-size: 14px;
+  flex-wrap: wrap;
+  overflow-wrap: anywhere;
+}
+.entry b {
+  margin-left: auto;
+}
+input {
+  accent-color: #18674e;
+  width: 18px;
+  height: 18px;
+}
+#reset,
+#refresh {
+  font-size: 12px;
+  padding: 6px 9px;
+}
+#status {
+  display: block;
+  margin: 15px 0;
+  background: #f1f2ee;
+  padding: 8px 12px;
+  border-radius: 8px;
+}
+#status.live {
+  color: #165b41;
+  background: #e4f5e9;
+}
+textarea {
+  width: 100%;
+  resize: vertical;
+  font-weight: 400;
+  cursor: text;
+  margin: 9px 0;
+  line-height: 1.5;
+}
+#run {
+  background: #185949;
+  color: white;
+  width: 100%;
+  padding: 13px;
+}
+summary {
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+}
+details {
+  margin-top: 16px;
+}
+#trace article {
+  padding: 9px 0;
+  border-bottom: 1px solid #dce2dd;
+}
+#trace small {
+  display: block;
+  overflow-wrap: anywhere;
+}
+#trace p {
+  font-size: 14px;
+  color: #234a40;
+}
+#error {
+  padding: 12px;
+  background: #ffe1d3;
+  color: #7c3510;
+  margin-bottom: 16px;
+}
+footer {
+  margin: 18px 0 40px;
+  line-height: 1.7;
+}
+.grid > div {
+  min-width: 0;
+}
+@media (max-width: 1000px) {
+  .grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  aside {
+    grid-column: 1/-1;
+    margin: 0;
+  }
+  #list {
+    display: flex;
+    overflow: auto;
+    gap: 5px;
+  }
+  #list button {
+    min-width: 170px;
+  }
+  #list button + button {
+    margin: 0;
+  }
+  .note,
+  header small {
+    display: none;
+  }
+}
+@media (max-width: 720px) {
+  .grid {
+    grid-template-columns: 100%;
+    gap: 12px;
+  }
+  main {
+    width: 94%;
+  }
+  section {
+    padding: 17px;
+    margin-bottom: 12px;
+  }
+  header {
+    gap: 6px;
+    padding: 12px 3%;
+  }
+  header button {
+    font-size: 12px;
+    padding: 8px;
+  }
+  .logo {
+    font-size: 18px;
+    gap: 5px;
+  }
+  #gap {
+    font-size: 36px;
+  }
+  main > nav {
+    margin: 18px 0;
+  }
+  .split {
+    gap: 18px;
+  }
+}
+#why strong,
+#why span {
+  display: block;
+}
+#why strong {
+  margin-top: 12px;
+  color: #185949;
+  font-size: 15px;
+}
+#batch {
+  overflow-wrap: anywhere;
+}
+#import,#file,#refresh,#question{display:none}select{width:100%;padding:10px;margin:12px 0;font:inherit;border:1px solid #ccd5cc;border-radius:8px}</style>
+  
+  <header>
+    <div class="logo">
+      <svg viewBox="0 0 36 36" width="36" aria-hidden="true">
+        <rect width="36" height="36" rx="11" fill="#c4f5c4" />
+        <path
+          d="M10 8V28M25 8L15 18L25 28M24 18H29"
+          fill="none"
+          stroke="#16342d"
+          stroke-width="3.6"
+        /></svg
+      >Kusuri
+    </div>
+    <small>Offline replay</small><span class="push"></span
+    ><button id="sample">Load demo</button
+    ><button id="import">↑ Import CSV</button
+    ><input hidden type="file" accept=".csv" id="file" />
+  </header>
+  <main>
+    <nav>
+      <div>
+        <small id="origin">SYNTHETIC DATA</small>
+        <h1>Payout review</h1>
+      </div>
+      <button id="export">↓ Export case</button>
+    </nav>
+    <p id="error" role="alert" hidden></p>
+    <div class="grid">
+      <aside>
+        <h3>Inbox <small id="count"></small></h3>
+        <div id="list"></div>
+        <div class="note">
+          Amounts in EUR<br />One batch per settlement<br /><a
+            href="#"
+            id="template"
+            >Download sample CSV</a
+          >
+        </div>
+      </aside>
+      <div>
+        <section class="summary">
+          <nav><strong id="batch"></strong><span id="badge"></span></nav>
+          <small>Sales minus bank deposits</small>
+          <h2 id="gap"></h2>
+          <div class="split">
+            <div>Gross sales<b id="sales"></b></div>
+            <div>Deposited<b id="paid"></b></div>
+          </div>
+        </section>
+        <section>
+          <nav>
+            <h3>Possible explanations</h3>
+            <small id="pathsCount"></small>
+          </nav>
+          <div id="paths"></div>
+          <p id="why"></p>
+        </section>
+        <section>
+          <nav>
+            <h3>Evidence</h3>
+            <button id="reset">Reset</button>
+          </nav>
+          <p>
+            Uncheck a deduction to test a different scenario. The source stays
+            intact.
+          </p>
+          <div id="rows"></div>
+        </section>
+      </div>
+      <div>
+        <section class="agent">
+          <nav>
+            <h3>✳ &nbsp;Local agent</h3>
+            <button id="refresh">Check model</button>
+          </nav>
+          <small id="status" role="status">Connecting to Ollama…</small>
+          <form>
+            <label for="question">What should I check first?</label
+            ><textarea id="question" required rows="3" maxlength="240">
+Could a refund explain the difference?</textarea
+            ><button id="run" disabled>Investigate</button>
+          </form>
+          <div id="trace" aria-live="polite"></div>
+          <details>
+            <summary>How it works</summary>
+            <p>
+              Ollama picks read-only checks. Python tests all combinations and
+              writes the conclusion. The local model sees questions, numeric summaries and selected excerpts. Use fictional data.
+            </p>
+            <p>
+              Install Ollama, run <code id="pull">ollama pull qwen3:0.6b</code>,
+              then check the model.
+            </p>
+          </details>
+        </section>
+        <section>
+          <h3>Review note</h3>
+          <p>Include this in your export. The note stays in this tab until export.</p>
+          <textarea
+            id="note"
+            rows="3"
+            aria-label="Review note"
+            maxlength="500"
+            placeholder="Which statement would settle this?"
+          ></textarea>
+        </section>
+      </div>
+    </div>
+    <footer>
+      KUSURI &nbsp; / &nbsp; LOCAL LAB &nbsp; · &nbsp; No bank connection or
+      payment actions
+    </footer>
+  </main>
+  <script>const demo={"csv": "batch,id,kind,eur\nKS-1042,S-301,sale,820.00\nKS-1042,S-302,sale,640.00\nKS-1042,S-303,sale,420.00\nKS-1042,B-831,deposit,1796.00\nKS-1042,F-217,fee,24.00\nKS-1042,R-448,refund,60.00\nKS-1042,H-912,hold,84.00\nKS-1042,T-427,delay,110.00\nKS-1043,S-304,sale,790.00\nKS-1043,S-305,sale,340.00\nKS-1043,B-832,deposit,600.00\nKS-1043,B-833,deposit,499.75\nKS-1043,F-218,fee,10.25\nKS-1043,R-449,refund,20.00\nKS-1043,H-913,hold,80.00\nKS-1044,S-306,sale,985.20\nKS-1044,B-834,deposit,940.00\nKS-1044,F-219,fee,12.20\nKS-1044,T-428,delay,30.00\nKS-1045,S-307,sale,520.00\nKS-1045,B-835,deposit,520.00\nKS-1046,S-308,sale,710.00\nKS-1046,B-836,deposit,750.00\nKS-1046,R-450,refund,40.00\n", "batches": ["KS-1042", "KS-1043", "KS-1044", "KS-1045", "KS-1046"], "scenarios": {"KS-1042:": {"sales": 188000, "paid": 179600, "gap": 8400, "state": "Ambiguous", "count": 2, "split": {"id": "F-217", "yes": 1, "no": 1}, "paths": [["H-912"], ["F-217", "R-448"]], "rows": [{"id": "S-301", "kind": "sale", "cents": 82000}, {"id": "S-302", "kind": "sale", "cents": 64000}, {"id": "S-303", "kind": "sale", "cents": 42000}, {"id": "B-831", "kind": "deposit", "cents": 179600}, {"id": "F-217", "kind": "fee", "cents": 2400}, {"id": "R-448", "kind": "refund", "cents": 6000}, {"id": "H-912", "kind": "hold", "cents": 8400}, {"id": "T-427", "kind": "delay", "cents": 11000}]}, "KS-1042:F-217": {"sales": 188000, "paid": 179600, "gap": 8400, "state": "Candidate", "count": 1, "split": null, "paths": [["H-912"]], "rows": [{"id": "S-301", "kind": "sale", "cents": 82000}, {"id": "S-302", "kind": "sale", "cents": 64000}, {"id": "S-303", "kind": "sale", "cents": 42000}, {"id": "B-831", "kind": "deposit", "cents": 179600}, {"id": "F-217", "kind": "fee", "cents": 2400}, {"id": "R-448", "kind": "refund", "cents": 6000}, {"id": "H-912", "kind": "hold", "cents": 8400}, {"id": "T-427", "kind": "delay", "cents": 11000}]}, "KS-1042:H-912": {"sales": 188000, "paid": 179600, "gap": 8400, "state": "Candidate", "count": 1, "split": null, "paths": [["F-217", "R-448"]], "rows": [{"id": "S-301", "kind": "sale", "cents": 82000}, {"id": "S-302", "kind": "sale", "cents": 64000}, {"id": "S-303", "kind": "sale", "cents": 42000}, {"id": "B-831", "kind": "deposit", "cents": 179600}, {"id": "F-217", "kind": "fee", "cents": 2400}, {"id": "R-448", "kind": "refund", "cents": 6000}, {"id": "H-912", "kind": "hold", "cents": 8400}, {"id": "T-427", "kind": "delay", "cents": 11000}]}, "KS-1042:R-448": {"sales": 188000, "paid": 179600, "gap": 8400, "state": "Candidate", "count": 1, "split": null, "paths": [["H-912"]], "rows": [{"id": "S-301", "kind": "sale", "cents": 82000}, {"id": "S-302", "kind": "sale", "cents": 64000}, {"id": "S-303", "kind": "sale", "cents": 42000}, {"id": "B-831", "kind": "deposit", "cents": 179600}, {"id": "F-217", "kind": "fee", "cents": 2400}, {"id": "R-448", "kind": "refund", "cents": 6000}, {"id": "H-912", "kind": "hold", "cents": 8400}, {"id": "T-427", "kind": "delay", "cents": 11000}]}, "KS-1042:T-427": {"sales": 188000, "paid": 179600, "gap": 8400, "state": "Ambiguous", "count": 2, "split": {"id": "F-217", "yes": 1, "no": 1}, "paths": [["H-912"], ["F-217", "R-448"]], "rows": [{"id": "S-301", "kind": "sale", "cents": 82000}, {"id": "S-302", "kind": "sale", "cents": 64000}, {"id": "S-303", "kind": "sale", "cents": 42000}, {"id": "B-831", "kind": "deposit", "cents": 179600}, {"id": "F-217", "kind": "fee", "cents": 2400}, {"id": "R-448", "kind": "refund", "cents": 6000}, {"id": "H-912", "kind": "hold", "cents": 8400}, {"id": "T-427", "kind": "delay", "cents": 11000}]}, "KS-1042:F-217,H-912": {"sales": 188000, "paid": 179600, "gap": 8400, "state": "Unresolved", "count": 0, "split": null, "paths": [], "rows": [{"id": "S-301", "kind": "sale", "cents": 82000}, {"id": "S-302", "kind": "sale", "cents": 64000}, {"id": "S-303", "kind": "sale", "cents": 42000}, {"id": "B-831", "kind": "deposit", "cents": 179600}, {"id": "F-217", "kind": "fee", "cents": 2400}, {"id": "R-448", "kind": "refund", "cents": 6000}, {"id": "H-912", "kind": "hold", "cents": 8400}, {"id": "T-427", "kind": "delay", "cents": 11000}]}, "KS-1042:F-217,R-448": {"sales": 188000, "paid": 179600, "gap": 8400, "state": "Candidate", "count": 1, "split": null, "paths": [["H-912"]], "rows": [{"id": "S-301", "kind": "sale", "cents": 82000}, {"id": "S-302", "kind": "sale", "cents": 64000}, {"id": "S-303", "kind": "sale", "cents": 42000}, {"id": "B-831", "kind": "deposit", "cents": 179600}, {"id": "F-217", "kind": "fee", "cents": 2400}, {"id": "R-448", "kind": "refund", "cents": 6000}, {"id": "H-912", "kind": "hold", "cents": 8400}, {"id": "T-427", "kind": "delay", "cents": 11000}]}, "KS-1042:F-217,T-427": {"sales": 188000, "paid": 179600, "gap": 8400, "state": "Candidate", "count": 1, "split": null, "paths": [["H-912"]], "rows": [{"id": "S-301", "kind": "sale", "cents": 82000}, {"id": "S-302", "kind": "sale", "cents": 64000}, {"id": "S-303", "kind": "sale", "cents": 42000}, {"id": "B-831", "kind": "deposit", "cents": 179600}, {"id": "F-217", "kind": "fee", "cents": 2400}, {"id": "R-448", "kind": "refund", "cents": 6000}, {"id": "H-912", "kind": "hold", "cents": 8400}, {"id": "T-427", "kind": "delay", "cents": 11000}]}, "KS-1042:H-912,R-448": {"sales": 188000, "paid": 179600, "gap": 8400, "state": "Unresolved", "count": 0, "split": null, "paths": [], "rows": [{"id": "S-301", "kind": "sale", "cents": 82000}, {"id": "S-302", "kind": "sale", "cents": 64000}, {"id": "S-303", "kind": "sale", "cents": 42000}, {"id": "B-831", "kind": "deposit", "cents": 179600}, {"id": "F-217", "kind": "fee", "cents": 2400}, {"id": "R-448", "kind": "refund", "cents": 6000}, {"id": "H-912", "kind": "hold", "cents": 8400}, {"id": "T-427", "kind": "delay", "cents": 11000}]}, "KS-1042:H-912,T-427": {"sales": 188000, "paid": 179600, "gap": 8400, "state": "Candidate", "count": 1, "split": null, "paths": [["F-217", "R-448"]], "rows": [{"id": "S-301", "kind": "sale", "cents": 82000}, {"id": "S-302", "kind": "sale", "cents": 64000}, {"id": "S-303", "kind": "sale", "cents": 42000}, {"id": "B-831", "kind": "deposit", "cents": 179600}, {"id": "F-217", "kind": "fee", "cents": 2400}, {"id": "R-448", "kind": "refund", "cents": 6000}, {"id": "H-912", "kind": "hold", "cents": 8400}, {"id": "T-427", "kind": "delay", "cents": 11000}]}, "KS-1042:R-448,T-427": {"sales": 188000, "paid": 179600, "gap": 8400, "state": "Candidate", "count": 1, "split": null, "paths": [["H-912"]], "rows": [{"id": "S-301", "kind": "sale", "cents": 82000}, {"id": "S-302", "kind": "sale", "cents": 64000}, {"id": "S-303", "kind": "sale", "cents": 42000}, {"id": "B-831", "kind": "deposit", "cents": 179600}, {"id": "F-217", "kind": "fee", "cents": 2400}, {"id": "R-448", "kind": "refund", "cents": 6000}, {"id": "H-912", "kind": "hold", "cents": 8400}, {"id": "T-427", "kind": "delay", "cents": 11000}]}, "KS-1042:F-217,H-912,R-448": {"sales": 188000, "paid": 179600, "gap": 8400, "state": "Unresolved", "count": 0, "split": null, "paths": [], "rows": [{"id": "S-301", "kind": "sale", "cents": 82000}, {"id": "S-302", "kind": "sale", "cents": 64000}, {"id": "S-303", "kind": "sale", "cents": 42000}, {"id": "B-831", "kind": "deposit", "cents": 179600}, {"id": "F-217", "kind": "fee", "cents": 2400}, {"id": "R-448", "kind": "refund", "cents": 6000}, {"id": "H-912", "kind": "hold", "cents": 8400}, {"id": "T-427", "kind": "delay", "cents": 11000}]}, "KS-1042:F-217,H-912,T-427": {"sales": 188000, "paid": 179600, "gap": 8400, "state": "Unresolved", "count": 0, "split": null, "paths": [], "rows": [{"id": "S-301", "kind": "sale", "cents": 82000}, {"id": "S-302", "kind": "sale", "cents": 64000}, {"id": "S-303", "kind": "sale", "cents": 42000}, {"id": "B-831", "kind": "deposit", "cents": 179600}, {"id": "F-217", "kind": "fee", "cents": 2400}, {"id": "R-448", "kind": "refund", "cents": 6000}, {"id": "H-912", "kind": "hold", "cents": 8400}, {"id": "T-427", "kind": "delay", "cents": 11000}]}, "KS-1042:F-217,R-448,T-427": {"sales": 188000, "paid": 179600, "gap": 8400, "state": "Candidate", "count": 1, "split": null, "paths": [["H-912"]], "rows": [{"id": "S-301", "kind": "sale", "cents": 82000}, {"id": "S-302", "kind": "sale", "cents": 64000}, {"id": "S-303", "kind": "sale", "cents": 42000}, {"id": "B-831", "kind": "deposit", "cents": 179600}, {"id": "F-217", "kind": "fee", "cents": 2400}, {"id": "R-448", "kind": "refund", "cents": 6000}, {"id": "H-912", "kind": "hold", "cents": 8400}, {"id": "T-427", "kind": "delay", "cents": 11000}]}, "KS-1042:H-912,R-448,T-427": {"sales": 188000, "paid": 179600, "gap": 8400, "state": "Unresolved", "count": 0, "split": null, "paths": [], "rows": [{"id": "S-301", "kind": "sale", "cents": 82000}, {"id": "S-302", "kind": "sale", "cents": 64000}, {"id": "S-303", "kind": "sale", "cents": 42000}, {"id": "B-831", "kind": "deposit", "cents": 179600}, {"id": "F-217", "kind": "fee", "cents": 2400}, {"id": "R-448", "kind": "refund", "cents": 6000}, {"id": "H-912", "kind": "hold", "cents": 8400}, {"id": "T-427", "kind": "delay", "cents": 11000}]}, "KS-1042:F-217,H-912,R-448,T-427": {"sales": 188000, "paid": 179600, "gap": 8400, "state": "Unresolved", "count": 0, "split": null, "paths": [], "rows": [{"id": "S-301", "kind": "sale", "cents": 82000}, {"id": "S-302", "kind": "sale", "cents": 64000}, {"id": "S-303", "kind": "sale", "cents": 42000}, {"id": "B-831", "kind": "deposit", "cents": 179600}, {"id": "F-217", "kind": "fee", "cents": 2400}, {"id": "R-448", "kind": "refund", "cents": 6000}, {"id": "H-912", "kind": "hold", "cents": 8400}, {"id": "T-427", "kind": "delay", "cents": 11000}]}, "KS-1043:": {"sales": 113000, "paid": 109975, "gap": 3025, "state": "Candidate", "count": 1, "split": null, "paths": [["F-218", "R-449"]], "rows": [{"id": "S-304", "kind": "sale", "cents": 79000}, {"id": "S-305", "kind": "sale", "cents": 34000}, {"id": "B-832", "kind": "deposit", "cents": 60000}, {"id": "B-833", "kind": "deposit", "cents": 49975}, {"id": "F-218", "kind": "fee", "cents": 1025}, {"id": "R-449", "kind": "refund", "cents": 2000}, {"id": "H-913", "kind": "hold", "cents": 8000}]}, "KS-1043:F-218": {"sales": 113000, "paid": 109975, "gap": 3025, "state": "Unresolved", "count": 0, "split": null, "paths": [], "rows": [{"id": "S-304", "kind": "sale", "cents": 79000}, {"id": "S-305", "kind": "sale", "cents": 34000}, {"id": "B-832", "kind": "deposit", "cents": 60000}, {"id": "B-833", "kind": "deposit", "cents": 49975}, {"id": "F-218", "kind": "fee", "cents": 1025}, {"id": "R-449", "kind": "refund", "cents": 2000}, {"id": "H-913", "kind": "hold", "cents": 8000}]}, "KS-1043:H-913": {"sales": 113000, "paid": 109975, "gap": 3025, "state": "Candidate", "count": 1, "split": null, "paths": [["F-218", "R-449"]], "rows": [{"id": "S-304", "kind": "sale", "cents": 79000}, {"id": "S-305", "kind": "sale", "cents": 34000}, {"id": "B-832", "kind": "deposit", "cents": 60000}, {"id": "B-833", "kind": "deposit", "cents": 49975}, {"id": "F-218", "kind": "fee", "cents": 1025}, {"id": "R-449", "kind": "refund", "cents": 2000}, {"id": "H-913", "kind": "hold", "cents": 8000}]}, "KS-1043:R-449": {"sales": 113000, "paid": 109975, "gap": 3025, "state": "Unresolved", "count": 0, "split": null, "paths": [], "rows": [{"id": "S-304", "kind": "sale", "cents": 79000}, {"id": "S-305", "kind": "sale", "cents": 34000}, {"id": "B-832", "kind": "deposit", "cents": 60000}, {"id": "B-833", "kind": "deposit", "cents": 49975}, {"id": "F-218", "kind": "fee", "cents": 1025}, {"id": "R-449", "kind": "refund", "cents": 2000}, {"id": "H-913", "kind": "hold", "cents": 8000}]}, "KS-1043:F-218,H-913": {"sales": 113000, "paid": 109975, "gap": 3025, "state": "Unresolved", "count": 0, "split": null, "paths": [], "rows": [{"id": "S-304", "kind": "sale", "cents": 79000}, {"id": "S-305", "kind": "sale", "cents": 34000}, {"id": "B-832", "kind": "deposit", "cents": 60000}, {"id": "B-833", "kind": "deposit", "cents": 49975}, {"id": "F-218", "kind": "fee", "cents": 1025}, {"id": "R-449", "kind": "refund", "cents": 2000}, {"id": "H-913", "kind": "hold", "cents": 8000}]}, "KS-1043:F-218,R-449": {"sales": 113000, "paid": 109975, "gap": 3025, "state": "Unresolved", "count": 0, "split": null, "paths": [], "rows": [{"id": "S-304", "kind": "sale", "cents": 79000}, {"id": "S-305", "kind": "sale", "cents": 34000}, {"id": "B-832", "kind": "deposit", "cents": 60000}, {"id": "B-833", "kind": "deposit", "cents": 49975}, {"id": "F-218", "kind": "fee", "cents": 1025}, {"id": "R-449", "kind": "refund", "cents": 2000}, {"id": "H-913", "kind": "hold", "cents": 8000}]}, "KS-1043:H-913,R-449": {"sales": 113000, "paid": 109975, "gap": 3025, "state": "Unresolved", "count": 0, "split": null, "paths": [], "rows": [{"id": "S-304", "kind": "sale", "cents": 79000}, {"id": "S-305", "kind": "sale", "cents": 34000}, {"id": "B-832", "kind": "deposit", "cents": 60000}, {"id": "B-833", "kind": "deposit", "cents": 49975}, {"id": "F-218", "kind": "fee", "cents": 1025}, {"id": "R-449", "kind": "refund", "cents": 2000}, {"id": "H-913", "kind": "hold", "cents": 8000}]}, "KS-1043:F-218,H-913,R-449": {"sales": 113000, "paid": 109975, "gap": 3025, "state": "Unresolved", "count": 0, "split": null, "paths": [], "rows": [{"id": "S-304", "kind": "sale", "cents": 79000}, {"id": "S-305", "kind": "sale", "cents": 34000}, {"id": "B-832", "kind": "deposit", "cents": 60000}, {"id": "B-833", "kind": "deposit", "cents": 49975}, {"id": "F-218", "kind": "fee", "cents": 1025}, {"id": "R-449", "kind": "refund", "cents": 2000}, {"id": "H-913", "kind": "hold", "cents": 8000}]}, "KS-1044:": {"sales": 98520, "paid": 94000, "gap": 4520, "state": "Unresolved", "count": 0, "split": null, "paths": [], "rows": [{"id": "S-306", "kind": "sale", "cents": 98520}, {"id": "B-834", "kind": "deposit", "cents": 94000}, {"id": "F-219", "kind": "fee", "cents": 1220}, {"id": "T-428", "kind": "delay", "cents": 3000}]}, "KS-1044:F-219": {"sales": 98520, "paid": 94000, "gap": 4520, "state": "Unresolved", "count": 0, "split": null, "paths": [], "rows": [{"id": "S-306", "kind": "sale", "cents": 98520}, {"id": "B-834", "kind": "deposit", "cents": 94000}, {"id": "F-219", "kind": "fee", "cents": 1220}, {"id": "T-428", "kind": "delay", "cents": 3000}]}, "KS-1044:T-428": {"sales": 98520, "paid": 94000, "gap": 4520, "state": "Unresolved", "count": 0, "split": null, "paths": [], "rows": [{"id": "S-306", "kind": "sale", "cents": 98520}, {"id": "B-834", "kind": "deposit", "cents": 94000}, {"id": "F-219", "kind": "fee", "cents": 1220}, {"id": "T-428", "kind": "delay", "cents": 3000}]}, "KS-1044:F-219,T-428": {"sales": 98520, "paid": 94000, "gap": 4520, "state": "Unresolved", "count": 0, "split": null, "paths": [], "rows": [{"id": "S-306", "kind": "sale", "cents": 98520}, {"id": "B-834", "kind": "deposit", "cents": 94000}, {"id": "F-219", "kind": "fee", "cents": 1220}, {"id": "T-428", "kind": "delay", "cents": 3000}]}, "KS-1045:": {"sales": 52000, "paid": 52000, "gap": 0, "state": "Balanced", "count": 0, "split": null, "paths": [], "rows": [{"id": "S-307", "kind": "sale", "cents": 52000}, {"id": "B-835", "kind": "deposit", "cents": 52000}]}, "KS-1046:": {"sales": 71000, "paid": 75000, "gap": -4000, "state": "Overpaid", "count": 0, "split": null, "paths": [], "rows": [{"id": "S-308", "kind": "sale", "cents": 71000}, {"id": "B-836", "kind": "deposit", "cents": 75000}, {"id": "R-450", "kind": "refund", "cents": 4000}]}, "KS-1046:R-450": {"sales": 71000, "paid": 75000, "gap": -4000, "state": "Overpaid", "count": 0, "split": null, "paths": [], "rows": [{"id": "S-308", "kind": "sale", "cents": 71000}, {"id": "B-836", "kind": "deposit", "cents": 75000}, {"id": "R-450", "kind": "refund", "cents": 4000}]}}, "runs": [{"model": "qwen3:0.6b", "trace": [{"tool": "refund", "source": "Ollama", "detail": "Records checked: 1. No single record covers the gap.", "refs": ["R-448"]}, {"tool": "combine", "source": "Ollama", "detail": "2 exact combinations across all included records.", "refs": ["H-912", "F-217", "R-448"]}, {"tool": "fee", "source": "Ollama", "detail": "Records checked: 1. No single record covers the gap.", "refs": ["F-217"]}, {"tool": "hold", "source": "Ollama", "detail": "Records checked: 1. One record can cover the gap.", "refs": ["H-912"]}], "state": "Ambiguous", "summary": "1 of 2 paths involve refund. Multiple explanations fit. Obtain independent evidence before selecting one.", "next": "Check the refund journal.", "question": "Check the refund first."}, {"model": "qwen3:0.6b", "trace": [{"tool": "hold", "source": "Ollama", "detail": "Records checked: 1. One record can cover the gap.", "refs": ["H-912"]}, {"tool": "combine", "source": "Ollama", "detail": "2 exact combinations across all included records.", "refs": ["H-912", "F-217", "R-448"]}, {"tool": "fee", "source": "Ollama", "detail": "Records checked: 1. No single record covers the gap.", "refs": ["F-217"]}, {"tool": "refund", "source": "Ollama", "detail": "Records checked: 1. No single record covers the gap.", "refs": ["R-448"]}], "state": "Ambiguous", "summary": "1 of 2 paths involve hold. Multiple explanations fit. Obtain independent evidence before selecting one.", "next": "Request the reserve notice.", "question": "Is a reserve responsible?"}, {"model": "qwen3:0.6b", "trace": [{"tool": "fee", "source": "Ollama", "detail": "Records checked: 1. No single record covers the gap.", "refs": ["F-217"]}, {"tool": "refund", "source": "Ollama", "detail": "Records checked: 1. No single record covers the gap.", "refs": ["R-448"]}, {"tool": "hold", "source": "Ollama", "detail": "Records checked: 1. One record can cover the gap.", "refs": ["H-912"]}, {"tool": "combine", "source": "Required check", "detail": "2 exact combinations across all included records.", "refs": ["H-912", "F-217", "R-448"]}], "state": "Ambiguous", "summary": "1 of 2 paths involve fee. Multiple explanations fit. Obtain independent evidence before selecting one.", "next": "Request the processor fee statement.", "question": "Could this be a processing fee?"}, {"model": "qwen3:0.6b", "trace": [{"tool": "delay", "source": "Ollama", "detail": "Records checked: 1. No single record covers the gap.", "refs": ["T-427"]}, {"tool": "combine", "source": "Ollama", "detail": "2 exact combinations across all included records.", "refs": ["H-912", "F-217", "R-448"]}, {"tool": "finish", "source": "Ollama", "detail": "Evidence review complete.", "refs": []}], "state": "Ambiguous", "summary": "0 of 2 paths involve delay. Multiple explanations fit. Obtain independent evidence before selecting one.", "next": "Confirm batch references.", "question": "Did part arrive in the next payout?"}, {"model": "qwen3:0.6b", "trace": [{"tool": "refund", "source": "Ollama", "detail": "Records checked: 1. No single record covers the gap.", "refs": ["R-448"]}, {"tool": "combine", "source": "Ollama", "detail": "2 exact combinations across all included records.", "refs": ["H-912", "F-217", "R-448"]}, {"tool": "finish", "source": "Ollama", "detail": "Evidence review complete.", "refs": []}], "state": "Ambiguous", "summary": "1 of 2 paths involve refund. Multiple explanations fit. Obtain independent evidence before selecting one.", "next": "Check the refund journal.", "question": "Could a refund explain the difference?"}, {"model": "qwen3:0.6b", "trace": [{"tool": "hold", "source": "Ollama", "detail": "Records checked: 1. One record can cover the gap.", "refs": ["H-912"]}, {"tool": "combine", "source": "Ollama", "detail": "2 exact combinations across all included records.", "refs": ["H-912", "F-217", "R-448"]}, {"tool": "finish", "source": "Ollama", "detail": "Evidence review complete.", "refs": []}], "state": "Ambiguous", "summary": "1 of 2 paths involve hold. Multiple explanations fit. Obtain independent evidence before selecting one.", "next": "Request the reserve notice.", "question": "Check the hold before other causes."}, {"model": "qwen3:0.6b", "trace": [{"tool": "fee", "source": "Ollama", "detail": "Records checked: 1. No single record covers the gap.", "refs": ["F-217"]}, {"tool": "refund", "source": "Ollama", "detail": "Records checked: 1. No single record covers the gap.", "refs": ["R-448"]}, {"tool": "hold", "source": "Ollama", "detail": "Records checked: 1. One record can cover the gap.", "refs": ["H-912"]}, {"tool": "combine", "source": "Required check", "detail": "2 exact combinations across all included records.", "refs": ["H-912", "F-217", "R-448"]}], "state": "Ambiguous", "summary": "1 of 2 paths involve fee. Multiple explanations fit. Obtain independent evidence before selecting one.", "next": "Request the processor fee statement.", "question": "How much did the processor charge us?"}, {"model": "qwen3:0.6b", "trace": [{"tool": "delay", "source": "Ollama", "detail": "Records checked: 1. No single record covers the gap.", "refs": ["T-427"]}, {"tool": "combine", "source": "Ollama", "detail": "2 exact combinations across all included records.", "refs": ["H-912", "F-217", "R-448"]}, {"tool": "finish", "source": "Ollama", "detail": "Evidence review complete.", "refs": []}], "state": "Ambiguous", "summary": "0 of 2 paths involve delay. Multiple explanations fit. Obtain independent evidence before selecting one.", "next": "Confirm batch references.", "question": "Was some money posted a day late?"}, {"model": "qwen3:0.6b", "trace": [{"tool": "fee", "source": "Ollama", "detail": "Records checked: 1. No single record covers the gap.", "refs": ["F-217"]}, {"tool": "refund", "source": "Ollama", "detail": "Records checked: 1. No single record covers the gap.", "refs": ["R-448"]}, {"tool": "hold", "source": "Ollama", "detail": "Records checked: 1. One record can cover the gap.", "refs": ["H-912"]}, {"tool": "combine", "source": "Required check", "detail": "2 exact combinations across all included records.", "refs": ["H-912", "F-217", "R-448"]}], "state": "Ambiguous", "summary": "1 of 2 paths involve fee. Multiple explanations fit. Obtain independent evidence before selecting one.", "next": "Request the processor fee statement.", "question": "Are any funds frozen by the bank?"}, {"model": "qwen3:0.6b", "trace": [{"tool": "refund", "source": "Ollama", "detail": "Records checked: 1. No single record covers the gap.", "refs": ["R-448"]}, {"tool": "combine", "source": "Ollama", "detail": "2 exact combinations across all included records.", "refs": ["H-912", "F-217", "R-448"]}, {"tool": "hold", "source": "Ollama", "detail": "Records checked: 1. One record can cover the gap.", "refs": ["H-912"]}, {"tool": "finish", "source": "Ollama", "detail": "Evidence review complete.", "refs": []}], "state": "Ambiguous", "summary": "1 of 2 paths involve refund. Multiple explanations fit. Obtain independent evidence before selecting one.", "next": "Check the refund journal.", "question": "A customer sent their purchase back. Could that matter?"}]};const $ = (id) => document.getElementById(id);
+const money = (c) =>
+  new Intl.NumberFormat("en-IE", { style: "currency", currency: "EUR" }).format(
+    c / 100,
+  );
+function el(tag, text, cls) {
+  const e = document.createElement(tag);
+  e.textContent = text;
+  if (cls) e.className = cls;
+  return e;
+}
+
+    async function api(path,data){
+      if (path==='example') return {csv:demo.csv}
+      if (path==='load') return demo.batches.map(batch=>({batch,...demo.scenarios[batch+':']}))
+      if (path==='preview') return demo.scenarios[data.batch+':'+[...data.excluded].sort().join(',')]
+      if (path==='status') return {online:true,model:'Replay'}
+      if (path==='investigate') return {...demo.runs[Number(picker.value)],recorded:true}
+      throw Error('Unsupported replay operation')
+    }
+    const picker=document.createElement('select')
+    picker.setAttribute('aria-label','Recorded question')
+    demo.runs.forEach((r,i)=>picker.add(new Option(r.question,String(i))))
+    picker.value='4'
+    $('question').before(picker)
+    picker.onchange=()=>{answer=null;$('trace').replaceChildren()}
+    document.querySelector('label[for=question]').textContent='Choose a recorded question'
+    document.querySelector('label[for=question]').removeAttribute('for')
+    document.querySelector('.agent h3').textContent='Recorded agent'
+    document.querySelector('.agent details').hidden=true
+    function updateReplay(){
+      const valid=current && current.batch==='KS-1042' && !excluded.length
+      $('status').textContent=valid?'Qwen3 0.6B · recorded locally · no live AI':'Reset KS-1042 to replay the agent'
+      picker.disabled=busy||!valid
+      $('run').disabled=busy||!valid
+      $('run').textContent='Replay investigation'
+    }
+    let csv,
+  groups,
+  current,
+  excluded = [],
+  outcome,
+  answer = null,
+  online = false,
+  busy = false;
+const notes = new Map();
+function update() {
+  for (const e of document.querySelectorAll("button,input,#question"))
+    e.disabled = busy;
+  $("run").disabled = busy || !online || !current;
+  $("export").disabled = busy || !current;
+  $("run").textContent = busy ? "Working…" : "Investigate"; updateReplay();
+}
+async function work(fn) {
+  if (busy) return;
+  busy = true;
+  update();
+  $("error").hidden = true;
+  try {
+    await fn();
+  } catch (e) {
+    $("error").textContent = e.message;
+    $("error").hidden = false;
+  } finally {
+    busy = false;
+    update();
+  }
+}
+function download(name, data, type) {
+  const a = el("a", "");
+  a.href = URL.createObjectURL(new Blob([data], { type }));
+  a.download = name;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+}
+async function status() {
+  const s = await api("status");
+  online = s.online;
+  $("status").className = online ? "live" : "";
+  $("status").textContent = (online ? "● Ready · " : "○ Offline · ") + s.model;
+  $("pull").textContent = "ollama pull " + s.model;
+  update();
+}
+function switchTo(g) {
+  current = g;
+  outcome = g;
+  excluded = [];
+  $("note").value = notes.get(g.batch) || "";
+  render();updateReplay();
+}
+async function load(raw, demo) {
+  const data = await api("load", { csv: raw });
+  csv = raw;
+  groups = data;
+  notes.clear();
+  $("origin").textContent = demo ? "SYNTHETIC DATA" : "LOCAL CSV";
+  $("count").textContent = "· " + groups.length;
+  $("list").replaceChildren(
+    ...groups.map((g) => {
+      const button = el("button", g.batch);
+      button.append(el("small", g.state + " · " + money(g.gap)));
+      button.onclick = () => switchTo(g);
+      return button;
+    }),
+  );
+  switchTo(groups[0]);
+}
+function render() {
+  window.refreshDesk?.();
+  answer = null;
+  $("trace").replaceChildren();
+  Array.from($("list").children).forEach((e, i) =>
+    e.setAttribute("aria-pressed", groups[i] === current),
+  );
+  $("batch").textContent =
+    current.batch + (excluded.length ? " · What if" : "");
+  $("badge").textContent = outcome.state;
+  $("badge").className = outcome.state === "Balanced" ? "ok" : "";
+  for (const key of ["gap", "sales", "paid"])
+    $(key).textContent = money(outcome[key]);
+  const records = outcome.rows;
+  $("pathsCount").textContent =
+    outcome.count > 8
+      ? "First 8 of " + outcome.count
+      : String(outcome.count) + " exact";
+  $("paths").replaceChildren(
+    ...outcome.paths.map((path) => {
+      const rows = path.map((id) => records.find((x) => x.id === id));
+      const box = el("div", "", "path");
+      box.append(
+        el("b", rows.map((x) => x.kind + " " + money(x.cents)).join(" + ")),
+        el("small", path.join("  /  ")),
+      );
+      return box;
+    }),
+  );
+  $("why").textContent = {
+    Ambiguous:
+      "Several paths fit. A numerical match cannot establish the cause.",
+    Candidate: "One path fits. Verify it against the statement.",
+    Unresolved: "No included combination matches the shortfall.",
+    Overpaid:
+      "Bank deposits exceed sales. Deductions cannot explain an excess.",
+    Balanced: "Batch totals match. Individual entries still need review.",
+  }[outcome.state];
+  if (outcome.split) {
+    const s = outcome.split;
+    $("why").append(
+      el("strong", "Was " + s.id + " deducted?"),
+      el(
+        "span",
+        "If yes, " +
+          s.yes +
+          " of " +
+          outcome.count +
+          " remain. If no, " +
+          s.no +
+          " remain.",
+      ),
+    );
+  }
+  $("rows").replaceChildren(
+    ...records.map((row) => {
+      const line = el("label", "", "entry");
+      if (!["sale", "deposit"].includes(row.kind)) {
+        const box = el("input", "");
+        box.type = "checkbox";
+        box.checked = !excluded.includes(row.id);
+        box.onchange = () =>
+          work(async () => {
+            const next = box.checked
+              ? excluded.filter((id) => id !== row.id)
+              : [...excluded, row.id];
+            try {
+              outcome = await api("preview", {
+                csv,
+                batch: current.batch,
+                excluded: next,
+              });
+              excluded = next;
+              render();
+            } catch (e) {
+              box.checked = !box.checked;
+              throw e;
+            }
+          });
+        line.append(box);
+      }
+      line.append(
+        el("small", row.id),
+        el("span", row.kind),
+        el("b", money(row.cents)),
+      );
+      return line;
+    }),
+  );
+}
+$("note").oninput = () => notes.set(current.batch, $("note").value);
+$("reset").onclick = () => switchTo(current);
+$("sample").onclick = () =>
+  work(async () => load((await api("example")).csv, true));
+$("template").onclick = (e) => {
+  e.preventDefault();
+  work(async () =>
+    download("settlements.csv", (await api("example")).csv, "text/csv"),
+  );
+};
+$("import").onclick = () => $("file").click();
+$("file").onchange = () =>
+  work(async () => {
+    const f = $("file").files[0];
+    $("file").value = "";
+    if (!f) return;
+    if (f.size > 200000) throw Error("Choose a file under 200 KB.");
+    await load(await f.text(), false);
+  });
+$("refresh").onclick = () => work(status);
+$("export").onclick = () =>
+  download(
+    "kusuri-" + current.batch + ".json",
+    JSON.stringify(
+      {
+        version: 1,
+        currency: "EUR",
+        batch: current.batch,
+        excluded,
+        analysis: outcome,
+        investigation: answer,
+        note: $("note").value,
+      },
+      null,
+      2,
+    ),
+    "application/json",
+  );
+document.querySelector("form").onsubmit = (e) => {
+  e.preventDefault();
+  work(async () => {
+    answer = null;
+    $("trace").replaceChildren(el("p", "Checking local evidence…"));
+    try {
+      answer = await api("investigate", {
+        csv,
+        batch: current.batch,
+        excluded,
+        question: $("question").value,
+      });
+      $("trace").replaceChildren(
+        ...answer.trace.map((x, i) => {
+          const item = el("article", "");
+          item.append(
+            el("b", i + 1 + " · " + x.tool),
+            el("small", x.source + " · " + x.detail),
+            el("small", x.refs.join("  /  ")),
+          );
+          return item;
+        }),
+        el("p", answer.summary),
+        el("p", answer.next),
+      );
+      await window.afterRun?.(answer);
+    } catch (err) {
+      $("trace").replaceChildren(el("p", err.message));
+      await status();
+    }
+  });
+};
+work(async () => {
+  await load((await api("example")).csv, true);
+  await status();
+});
+</script>
+  
+</html>

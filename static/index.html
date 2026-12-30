@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>Kusuri · Settlement desk</title
+  ><link href="/style.css" rel="stylesheet" />
+  <link href="/desk.css" rel="stylesheet" />
+  <header>
+    <div class="logo">
+      <svg viewBox="0 0 36 36" width="36" aria-hidden="true">
+        <rect width="36" height="36" rx="11" fill="#c4f5c4" />
+        <path
+          d="M10 8V28M25 8L15 18L25 28M24 18H29"
+          fill="none"
+          stroke="#16342d"
+          stroke-width="3.6"
+        /></svg
+      >Kusuri
+    </div>
+    <small>Settlement desk</small><span class="push"></span
+    ><button id="sample">Load demo</button
+    ><button id="import">↑ Import CSV</button
+    ><input hidden type="file" accept=".csv" id="file" />
+  </header>
+  <main>
+    <nav>
+      <div>
+        <small id="origin">SYNTHETIC DATA</small>
+        <h1>Payout review</h1>
+      </div>
+      <button id="export">↓ Export case</button>
+    </nav>
+    <p id="error" role="alert" hidden></p>
+    <div class="grid">
+      <aside>
+        <h3>Inbox <small id="count"></small></h3>
+        <div id="list"></div>
+        <div class="note">
+          Amounts in EUR<br />One batch per settlement<br /><a
+            href="#"
+            id="template"
+            >Download sample CSV</a
+          >
+        </div>
+      </aside>
+      <div>
+        <section class="summary">
+          <nav><strong id="batch"></strong><span id="badge"></span></nav>
+          <small>Sales minus bank deposits</small>
+          <h2 id="gap"></h2>
+          <div class="split">
+            <div>Gross sales<b id="sales"></b></div>
+            <div>Deposited<b id="paid"></b></div>
+          </div>
+        </section>
+        <section>
+          <nav>
+            <h3>Possible explanations</h3>
+            <small id="pathsCount"></small>
+          </nav>
+          <div id="paths"></div>
+          <p id="why"></p>
+        </section>
+        <section>
+          <nav>
+            <h3>Evidence</h3>
+            <button id="reset">Reset</button>
+          </nav>
+          <p>
+            Uncheck a deduction to test a different scenario. The source stays
+            intact.
+          </p>
+          <div id="rows"></div>
+        </section>
+      </div>
+      <div>
+        <section class="agent">
+          <nav>
+            <h3>✳ &nbsp;Local agent</h3>
+            <button id="refresh">Check model</button>
+          </nav>
+          <small id="status" role="status">Connecting to Ollama…</small>
+          <form>
+            <label for="question">What should I check first?</label
+            ><textarea id="question" required rows="3" maxlength="240">
+Could a refund explain the difference?</textarea
+            ><button id="run" disabled>Investigate</button>
+          </form>
+          <div id="trace" aria-live="polite"></div>
+          <details>
+            <summary>How it works</summary>
+            <p>
+              Ollama picks read-only checks. Python tests all combinations and
+              writes the conclusion. The local model sees questions, numeric summaries and selected excerpts. Use fictional data.
+            </p>
+            <p>
+              Install Ollama, run <code id="pull">ollama pull qwen3:0.6b</code>,
+              then check the model.
+            </p>
+          </details>
+        </section>
+        <section>
+          <h3>Review note</h3>
+          <p>Include this in your export. The note stays in this tab until export.</p>
+          <textarea
+            id="note"
+            rows="3"
+            aria-label="Review note"
+            maxlength="500"
+            placeholder="Which statement would settle this?"
+          ></textarea>
+        </section>
+      </div>
+    </div>
+    <footer>
+      KUSURI &nbsp; / &nbsp; LOCAL LAB &nbsp; · &nbsp; No bank connection or
+      payment actions
+    </footer>
+  </main>
+  <script src="/app.js"></script>
+  <script src="/desk.js"></script>
+</html>
